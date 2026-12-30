@@ -10,14 +10,6 @@ export function Hero() {
       id="top"
       aria-labelledby="pf-hero-title"
     >
-      <div
-        className="absolute rounded-full pointer-events-none blur-[10px] z-0 w-[min(560px,62vw)] aspect-square right-[-12%] top-[-34%] bg-[radial-gradient(circle_at_50%_50%,var(--glow-a),transparent_68%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute rounded-full pointer-events-none blur-[10px] z-0 w-[min(460px,58vw)] aspect-square left-[-18%] bottom-[-14%] bg-[radial-gradient(circle_at_50%_50%,var(--glow-b),transparent_68%)]"
-        aria-hidden="true"
-      />
 
       <div
         className={`${SHELL} relative z-[1] grid gap-[clamp(2.5rem,5vw,4rem)] items-center lg:grid-cols-[1.15fr_0.85fr]`}
