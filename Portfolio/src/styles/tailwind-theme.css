@@ -1,0 +1,101 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ *  THEME TOKENS
+ *  Same values as the original design, exposed as CSS custom
+ *  properties so tailwind.config.js can map them to color utilities
+ *  (bg-bg, text-ink, border-brd, …). Only the DELIVERY mechanism
+ *  changed — every hex value below is identical to the source file.
+ * ------------------------------------------------------------------ */
+
+.pf {
+  --accent: #FF8800;
+}
+
+.pf[data-theme="light"] {
+  --bg: #FDFAF4;
+  --bg-alt: #F6F0E4;
+  --bg-soft: #F4F1EB;
+  --card: #FFFFFF;
+  --ink: #1A1713;
+  --muted: #5F584B;
+  --brd: #E9E1D2;
+  --brd-strong: #DCD3C0;
+  --accent-deep: #A95500;
+  --pill-bg: #FFF1D5;
+  --pill-ink: #A95500;
+  --badge-bg: #FFF8E0;
+  --badge-ink: #785400;
+  --rev-bg: #FFF8E0;
+  --rev-card: #FFEFB8;
+  --rev-brd: #F3DFA1;
+  --rev-ink: #1A1713;
+  --footer-bg: #1C1915;
+  --footer-ink: #FDFAF4;
+  --footer-muted: #C8BFAE;
+  --footer-brd: #34302A;
+  --glow-a: rgba(255, 136, 0, .22);
+  --glow-b: rgba(255, 206, 66, .38);
+  --shadow-sm: 0 1px 2px rgba(26, 23, 19, .05);
+  --shadow-lg: 0 2px 4px rgba(26, 23, 19, .04), 0 18px 40px -28px rgba(26, 23, 19, .4);
+  color-scheme: light;
+}
+
+.pf[data-theme="dark"] {
+  --bg: #0D0C0A;
+  --bg-alt: #16150F;
+  --bg-soft: #161513;
+  --card: #15140F;
+  --ink: #F4F1EA;
+  --muted: #BDB4A2;
+  --brd: #252319;
+  --brd-strong: #33301F;
+  --accent-deep: #FFB45C;
+  --pill-bg: #2D1B06;
+  --pill-ink: #FFB45C;
+  --badge-bg: #221A05;
+  --badge-ink: #FFE7AB;
+  --rev-bg: #221A05;
+  --rev-card: #332708;
+  --rev-brd: #483714;
+  --rev-ink: #F4F1EA;
+  --footer-bg: #090805;
+  --footer-ink: #F4F1EA;
+  --footer-muted: #A8A192;
+  --footer-brd: #232019;
+  --glow-a: rgba(255, 136, 0, .26);
+  --glow-b: rgba(255, 190, 40, .15);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .4), 0 20px 44px -26px rgba(0, 0, 0, .85);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ *
+ *  The only rules that stay outside Tailwind's utility classes:
+ *  both are genuinely global, cross-cutting concerns (the focus ring
+ *  every focusable element gets, and the reduced-motion override for
+ *  every element), so expressing them as Tailwind utilities would mean
+ *  repeating the same variant on dozens of elements instead of once.
+ *  Everything else in the original stylesheet — layout, spacing,
+ *  typography, colors, states, breakpoints — now lives inline as
+ *  Tailwind classes in the components themselves.
+ * ------------------------------------------------------------------ */
+@layer base {
+  .pf :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf *,
+  .pf *::before,
+  .pf *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
