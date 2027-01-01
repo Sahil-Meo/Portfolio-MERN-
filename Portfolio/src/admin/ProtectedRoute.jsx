@@ -6,7 +6,7 @@ export default function ProtectedRoute() {
   const { admin, loading } = useAuth();
 
   if (loading) return null;
-  if (!admin)  return <Navigate to="/admin/login" replace />;
+  if (!admin)  return <Navigate to="/admin" replace />;
 
   return <Outlet />;
 }

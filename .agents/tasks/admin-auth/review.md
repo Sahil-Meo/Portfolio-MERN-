@@ -1,66 +1,75 @@
 # Admin Authentication System — Code Review
 
-## Evidence Summary
+## Commits reviewed
 
-All required files were delivered and verified against the diff from commit `49d1692` (MongoDB migration base) to `c5c2d6e` (auth implementation). Verification evidence in the commit message records: models load without error, server starts on port 5000, `GET /api/health` → 200, `POST /api/v1/auth/login {}` → 422, `GET /api/v1/auth/me` (no cookie) → 401, `npm run build` exits 0.
-
----
-
-## Per-requirement Checklist
-
-| Requirement | Status |
-|---|---|
-| `cookie.js` — `cookieOptions`, constants for `pf_access`, `pf_refresh`, correct ages | ✅ |
-| `env.js` — `ADMIN_ACCESS_SECRET`, `ADMIN_REFRESH_SECRET`, `INIT_ADMIN_*` | ✅ |
-| `Admin.js` — bcrypt pre-save, `comparePassword`, `findByEmail`, `select: false` on password, toJSON/toObject strip | ✅ |
-| `AdminSession.js` — TTL index on `expires_at`, `token_hash` index, `findActiveByHash`, `revokeAllForAdmin`, `revoke()` | ✅ |
-| `jwt.js` — `generateAccessToken`, `verifyAccessToken` using `ADMIN_ACCESS_SECRET`, 15m expiry | ✅ |
-| `token.js` — `generateRefreshToken` (`crypto.randomBytes(64)`), `hashToken` (SHA-256), `generateSessionExpiry` | ✅ |
-| `password.js` — `hashPassword`, `comparePassword`, bcryptjs rounds=12 | ✅ |
-| `auth.validation.js` — `loginRules`, `changePasswordRules` | ✅ |
-| `auth.service.js` — login, refresh (rotation), logout, getMe, changePassword (revoke all) | ✅ |
-| `auth.controller.js` — HTTP layer only, cookie set/clear | ✅ |
-| `auth.routes.js` — all 5 endpoints, `strictLimiter` on login + refresh, `protect` on me + change-password | ✅ / ⚠️ (see F-1) |
-| `auth.middleware.js` — protect reads cookie, verifies JWT, attaches admin, checks is_active | ✅ |
-| `routes/index.js` — auth mounted at `/v1/auth` | ✅ |
-| `app.js` — `cookie-parser` added before routes | ✅ |
-| `createAdmin.js` — reads env vars, checks for existing admin, hashes via pre-save hook | ✅ |
-| `package.json` — `create-admin` npm script | ✅ |
-| `.env.example` — all required vars present with placeholders | ✅ |
-| Frontend `axios.js` — `withCredentials`, 401/refresh interceptor | ✅ |
-| Frontend `AuthContext.jsx` — session restore on mount, login, logout | ✅ |
-| Frontend `useAuth.js`, `ProtectedRoute.jsx`, `LoginPage.jsx`, `Dashboard.jsx`, `main.jsx` | ✅ |
-| Generic error messages for login failures | ✅ — both "not found" and "wrong password" return `"Invalid credentials"` |
-| Refresh token rotation | ✅ — old session revoked, new session created |
-| All sessions revoked on password change | ✅ — `revokeAllForAdmin` called in `changePassword` |
-| Passwords never returned in responses | ✅ — `select: false` + toObject transform |
-| Refresh tokens stored as SHA-256 hashes only | ✅ |
-| HTTP-only cookies | ✅ |
+| SHA | Message |
+|-----|---------|
+| c5c2d6e | feat: implement complete admin authentication system |
+| 41d6231 | fix: remove protect middleware from POST /logout route |
 
 ---
 
-## Blockers
+## Prior finding status
 
-### F-1 — `protect` on the logout route blocks logout after access-token expiry
-
-**File:** `Server/src/modules/auth/auth.routes.js` line 38; `Server/src/modules/auth/auth.controller.js` lines 63–70.
-
-The logout route applies `protect` middleware, which requires a valid (non-expired) access token. The access token expires in 15 minutes. If the admin's access token has already expired (the normal idle case) when they click logout, `protect` returns 401 before the handler runs, so the refresh-token session is never revoked and remains active in MongoDB for up to 30 days.
-
-The logout controller (`authController.logout`) reads only `req.cookies[REFRESH_TOKEN_COOKIE]` and never uses `req.admin`, so `protect` provides no security benefit on this route and causes a real correctness failure.
-
-The task spec states: "Revoke its refresh-token session / Clear authentication cookies" — this path is broken for any session older than 15 minutes.
-
-**Correction:** Remove `protect` from the logout route. The refresh cookie alone is sufficient to identify and revoke the session, exactly as `authService.logout` already implements.
-
-```js
-// auth.routes.js — corrected
-router.post("/logout", authController.logout);
-```
+**F-1 (prior blocker)** — `protect` middleware on `POST /logout` blocked logout after access token expiry.
+**Status: RESOLVED.** Commit 41d6231 removed `protect` from the logout route. The route now passes the request directly to `authController.logout`, which revokes the session via the refresh cookie alone. Verified in `Server/src/modules/auth/auth.routes.js` (current HEAD).
 
 ---
 
-## Out-of-scope observations (not blocking)
+## Security requirements check
 
-- `errorHandler.js` does not forward `err.errors` (validation array) in the JSON response body. This pre-dates this change and is outside scope.
-- `ADMIN_REFRESH_SECRET` is imported in `env.js` but is not used anywhere (the refresh token is opaque/hashed, not a JWT). This is intentional per the design (opaque token), not a bug.
+| Requirement | Status | Evidence |
+|---|---|---|
+| Passwords hashed with bcrypt rounds=12 | ✅ | `Admin.js` pre-save hook: `bcrypt.hash(this.password, 12)`; `password.js` hashPassword: `bcrypt.hash(plain, 12)` |
+| Password never returned in API responses | ✅ | `password: { select: false }` in schema; `toJSON`/`toObject` transforms delete it; `findByEmail` adds `+password` only where needed |
+| Refresh tokens stored as SHA-256 hashes | ✅ | `token.js` hashToken uses `crypto.createHash('sha256')`; only `token_hash` persisted in `AdminSession` |
+| HTTP-only cookies | ✅ | `cookie.js` cookieOptions always sets `httpOnly: true`; no localStorage usage anywhere |
+| Generic error messages on auth failure | ✅ | `auth.service.js` login: both email-not-found and password-wrong paths throw identical `"Invalid credentials"` at 401 |
+| Refresh token rotation on every use | ✅ | `auth.service.js` refresh: old session revoked, new session + new token issued every call |
+| All sessions revoked on password change | ✅ | `auth.service.js` changePassword: calls `AdminSession.revokeAllForAdmin(adminId)` after saving new password |
+| strictLimiter on login and refresh | ✅ | `auth.routes.js`: `strictLimiter` applied to `POST /login` and `POST /refresh` |
+| protect middleware on authenticated endpoints | ✅ | `GET /me` and `PATCH /change-password` both use `protect`; login/refresh/logout correctly excluded |
+
+---
+
+## Functional correctness
+
+**Admin model** (`Server/src/models/Admin.js`): Schema fields (name, email, password, role, is_active, last_login, timestamps) all present. Pre-save hook is guarded by `isModified('password')`, preventing double-hashing on unrelated saves. `findByEmail` adds `+password` for login use.
+
+**AdminSession model** (`Server/src/models/AdminSession.js`): TTL index on `expires_at` with `expireAfterSeconds: 0`. `token_hash` index present. `findActiveByHash` correctly filters `revoked_at: null` and `expires_at > now`. `revokeAllForAdmin` and `revoke()` both implemented.
+
+**jwt.js**: `generateAccessToken` and `verifyAccessToken` use `ADMIN_ACCESS_SECRET`, 15-minute expiry. `ADMIN_REFRESH_SECRET` is declared in `env.js` but intentionally unused — the refresh token is an opaque random value validated by DB hash lookup, not a signed JWT, so no secret is needed for it. This is the correct design.
+
+**token.js**: `generateRefreshToken` uses `crypto.randomBytes(64).toString('hex')` (128 hex chars). `hashToken` is SHA-256. `generateSessionExpiry` returns 30 days from now.
+
+**auth.service.js**: All five service methods (login, refresh, logout, getMe, changePassword) implement the required flows exactly. `changePassword` uses `.select('+password')` to load the hash before comparing. Logout is graceful: missing or already-revoked cookie is a no-op returning success (correct for idempotent logout).
+
+**auth.middleware.js** (`protect`): Reads `pf_access` cookie, verifies JWT, distinguishes `TokenExpiredError` (401 "Access token expired") from other errors (401 "Invalid token"), fetches admin from DB and checks `is_active`. The distinct "Access token expired" message is what the frontend 401-interceptor keys on to trigger a refresh — this chain works correctly.
+
+**auth.routes.js**: All five endpoints wired correctly. Validation rules applied where required.
+
+**createAdmin.js**: Reads from env vars, checks for existing admin before creation, hashes via pre-save hook, exits on error. Not exposed via any HTTP endpoint.
+
+**app.js**: `cookie-parser` mounted before routes. CORS has `credentials: true`.
+
+**Frontend axios.js**: `withCredentials: true`. 401-interceptor checks for `"Access token expired"` message and the `_isRetry` guard prevents infinite loops. If the refresh call itself fails (different 401 message or network error), the catch block redirects to `/admin/login`.
+
+**AuthContext.jsx**: Session restore on mount via `GET /api/v1/auth/me`. Login and logout functions update state correctly.
+
+**ProtectedRoute.jsx**: Renders `null` while loading (prevents flash), then redirects to `/admin/login` if no admin.
+
+**main.jsx**: `/admin/login` is outside the `ProtectedRoute` wrapper, so it is always accessible. `/admin/dashboard` is protected. The catch-all `*` redirects unknown routes to `/`.
+
+---
+
+## Observations (non-blocking)
+
+- `ADMIN_REFRESH_SECRET` is exported from `env.js` but never consumed. This is not a bug — the opaque refresh token design does not require a secret. The variable is harmless dead config; could be removed later if desired.
+- `JWT_SECRET` and `JWT_EXPIRES_IN` remain in `env.js` as legacy from the prior MongoDB migration commit. Not introduced by this diff and not a concern here.
+- The `errorHandler` does not forward `err.errors` (the validation field array set in `handleValidation`). Validation failure responses return `{ success: false, message: "Validation failed" }` without field detail. This is pre-existing handler behavior, not changed by this diff, and not a security issue.
+
+---
+
+## Verdict
+
+**APPROVED.** The prior blocker (F-1) is resolved. All required files are present, all security requirements are met, and no new correctness or security failures were found.

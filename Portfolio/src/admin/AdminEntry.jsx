@@ -1,8 +1,15 @@
 import React, { useState } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
-export default function LoginPage() {
+/**
+ * Admin entry point — always mounted at /admin.
+ * - If already authenticated → redirect to /admin/dashboard.
+ * - If not authenticated → show the login form in place (URL stays /admin).
+ * - On successful login → navigate to /admin/dashboard.
+ * - On failure → show error, stay on /admin.
+ */
+export default function AdminEntry() {
   const { admin, loading, login } = useAuth();
   const navigate = useNavigate();
 
@@ -11,8 +18,11 @@ export default function LoginPage() {
   const [error,    setError]    = useState("");
   const [busy,     setBusy]     = useState(false);
 
+  // Wait for session restore before deciding what to render
   if (loading) return null;
-  if (admin)   return <Navigate to="/admin/dashboard" replace />;
+
+  // Already authenticated — send straight to dashboard
+  if (admin) return <Navigate to="/admin/dashboard" replace />;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +30,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       await login(email, password);
-      navigate("/admin/dashboard");
+      navigate("/admin/dashboard", { replace: true });
     } catch {
       setError("Invalid credentials. Please try again.");
     } finally {
@@ -38,13 +48,13 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label
-              htmlFor="email"
+              htmlFor="adm-email"
               className="block text-sm font-medium text-gray-300 mb-1"
             >
               Email
             </label>
             <input
-              id="email"
+              id="adm-email"
               type="email"
               autoComplete="email"
               required
@@ -56,13 +66,13 @@ export default function LoginPage() {
 
           <div>
             <label
-              htmlFor="password"
+              htmlFor="adm-password"
               className="block text-sm font-medium text-gray-300 mb-1"
             >
               Password
             </label>
             <input
-              id="password"
+              id="adm-password"
               type="password"
               autoComplete="current-password"
               required
@@ -73,7 +83,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="text-sm text-red-400">{error}</p>
+            <p className="text-sm text-red-400" role="alert">{error}</p>
           )}
 
           <button
