@@ -33,33 +33,39 @@ export function Projects() {
             <article key={project.title} className={`${SLIDE} ${CARD} flex flex-col gap-4 h-full`}>
               <MediaFrame
                 className="aspect-[16/10] rounded-inner"
-                src={project.image}
-                alt={project.imageAlt}
-                caption={`${project.title} screenshot`}
+                src={project.image_url}
+                alt={project.image_alt}
+                caption={project.image_alt}
               />
               <p className="text-[0.6875rem] font-bold tracking-[0.12em] uppercase text-accent-deep">
-                {project.kind}
+                {project.category}
               </p>
               <h3 className={H3}>{project.title}</h3>
-              <p className="text-muted text-[0.9375rem]">{project.body}</p>
+              <p className="text-muted text-[0.9375rem]">{project.short_description}</p>
               <ul className="flex flex-wrap gap-[0.4rem]">
-                {project.tags.map((tag) => (
+                {project.technologies.map((tag) => (
                   <li key={tag} className={TAG}>
                     {tag}
                   </li>
                 ))}
               </ul>
               <div className="flex items-center gap-[1.1rem] mt-auto pt-[0.35rem]">
-                <a className={TEXT_LINK} href={project.demo}>
+                <a className={TEXT_LINK} href={project.live_url}>
                   Live Demo <ArrowRight size={15} aria-hidden="true" />
                   <span className={SR_ONLY}> for {project.title}</span>
                 </a>
-                <a
-                  className="text-[0.9375rem] font-medium text-muted transition-colors duration-200 hover:text-ink no-underline"
-                  href={project.source}
-                >
-                  Source Code
-                </a>
+                {project.github_url ? (
+                  <a
+                    className="text-[0.9375rem] font-medium text-muted transition-colors duration-200 hover:text-ink no-underline"
+                    href={project.github_url}
+                  >
+                    Source Code
+                  </a>
+                ) : (
+                  <span className="text-muted opacity-50 cursor-default text-[0.9375rem] font-medium">
+                    Source Code
+                  </span>
+                )}
               </div>
             </article>
           ))}

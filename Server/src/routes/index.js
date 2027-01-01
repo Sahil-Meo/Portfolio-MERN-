@@ -18,4 +18,8 @@ router.get("/health", (req, res) => {
   });
 });
 
+// TODO: mount project routes here once the controller is ready
+// const projectRoutes = require("./project.routes");
+// router.use("/projects", projectRoutes);
+
 module.exports = router;
