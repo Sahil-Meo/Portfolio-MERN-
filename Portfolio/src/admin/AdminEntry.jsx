@@ -64,7 +64,7 @@ export default function AdminEntry() {
               >
                 Email
               </label>
-              <div className="flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-accent">
+              <div className="flex items-center rounded-full border border-brd bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
                 <input
                   id="adm-email"
                   type="email"
@@ -85,7 +85,7 @@ export default function AdminEntry() {
               >
                 Password
               </label>
-              <div className="flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-accent">
+              <div className="flex items-center rounded-full border border-brd bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
                 <input
                   id="adm-password"
                   type={showPwd ? "text" : "password"}
