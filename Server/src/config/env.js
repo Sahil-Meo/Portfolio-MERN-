@@ -4,7 +4,7 @@
  * required vars are caught at startup rather than at runtime.
  */
 
-const required = ["MONGODB_URI", "JWT_SECRET"];
+const required = ["MONGODB_URI", "JWT_SECRET", "ADMIN_ACCESS_SECRET"];
 
 required.forEach((key) => {
   if (!process.env[key]) {
@@ -23,4 +23,13 @@ module.exports = {
 
   // CORS
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+
+  // Admin auth secrets
+  ADMIN_ACCESS_SECRET:  process.env.ADMIN_ACCESS_SECRET  || "change_access_secret",
+  ADMIN_REFRESH_SECRET: process.env.ADMIN_REFRESH_SECRET || "change_refresh_secret",
+
+  // Initial admin seed (used by npm run create-admin)
+  INIT_ADMIN_NAME:     process.env.INIT_ADMIN_NAME     || "",
+  INIT_ADMIN_EMAIL:    process.env.INIT_ADMIN_EMAIL    || "",
+  INIT_ADMIN_PASSWORD: process.env.INIT_ADMIN_PASSWORD || "",
 };
