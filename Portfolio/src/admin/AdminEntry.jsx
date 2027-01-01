@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { CARD, BTN_BLOCK, FIELD_INPUT } from "../components/ui/classnames";
 
 /**
  * Admin entry point — always mounted at /admin.
@@ -39,61 +40,71 @@ export default function AdminEntry() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950">
-      <div className="w-full max-w-sm bg-gray-900 rounded-2xl p-8 shadow-xl">
-        <h1 className="text-2xl font-semibold text-white mb-6 text-center">
-          Admin Login
-        </h1>
-
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div>
-            <label
-              htmlFor="adm-email"
-              className="block text-sm font-medium text-gray-300 mb-1"
-            >
-              Email
-            </label>
-            <input
-              id="adm-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 text-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+    <div className="pf" data-theme="light">
+      <div className="min-h-screen flex items-center justify-center bg-bg">
+        <div className={CARD + " w-full max-w-sm shadow-card-lg bg-card"}>
+          {/* Brand */}
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <span className="w-8 h-8 rounded-inner bg-accent text-bg font-display text-sm grid place-items-center flex-none">
+              MS
+            </span>
+            <span className="font-display text-ink">Muhammad Sahil</span>
           </div>
 
-          <div>
-            <label
-              htmlFor="adm-password"
-              className="block text-sm font-medium text-gray-300 mb-1"
+          <p className="text-muted text-sm text-center mb-6">Admin Login</p>
+
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <div>
+              <label
+                htmlFor="adm-email"
+                className="text-sm font-medium text-muted mb-1 block"
+              >
+                Email
+              </label>
+              <input
+                id="adm-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={FIELD_INPUT}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="adm-password"
+                className="text-sm font-medium text-muted mb-1 block"
+              >
+                Password
+              </label>
+              <input
+                id="adm-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={FIELD_INPUT}
+              />
+            </div>
+
+            {error && (
+              <p className="text-red-500 text-sm" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className={BTN_BLOCK + " disabled:opacity-50"}
             >
-              Password
-            </label>
-            <input
-              id="adm-password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 text-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          {error && (
-            <p className="text-sm text-red-400" role="alert">{error}</p>
-          )}
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium py-2.5 rounded-lg text-sm transition-colors"
-          >
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
+              {busy ? "Signing in…" : "Sign in"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );
