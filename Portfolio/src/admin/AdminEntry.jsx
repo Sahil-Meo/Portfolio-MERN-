@@ -64,7 +64,10 @@ export default function AdminEntry() {
               >
                 Email
               </label>
-              <div className="flex items-center rounded-full border border-brd bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
+              <div className="flex items-center rounded-full bg-bg-alt transition-colors duration-200
+                              outline outline-1 outline-brd
+                              hover:outline-brd-strong
+                              focus-within:outline-2 focus-within:outline-accent">
                 <input
                   id="adm-email"
                   type="email"
@@ -72,7 +75,7 @@ export default function AdminEntry() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none border-none placeholder:text-muted placeholder:opacity-80"
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none border-none placeholder:text-muted placeholder:opacity-80 rounded-full"
                 />
               </div>
             </div>
@@ -85,7 +88,10 @@ export default function AdminEntry() {
               >
                 Password
               </label>
-              <div className="flex items-center rounded-full border border-brd bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
+              <div className="flex items-center rounded-full bg-bg-alt transition-colors duration-200
+                              outline outline-1 outline-brd
+                              hover:outline-brd-strong
+                              focus-within:outline-2 focus-within:outline-accent">
                 <input
                   id="adm-password"
                   type={showPwd ? "text" : "password"}
@@ -93,7 +99,7 @@ export default function AdminEntry() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none border-none placeholder:text-muted placeholder:opacity-80"
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none border-none placeholder:text-muted placeholder:opacity-80"
                 />
                 <button
                   type="button"
