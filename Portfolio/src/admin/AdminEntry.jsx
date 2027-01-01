@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
-import { CARD, BTN_BLOCK, FIELD_INPUT } from "../components/ui/classnames";
+import { CARD, BTN_BLOCK } from "../components/ui/classnames";
 
 /**
  * Admin entry point — always mounted at /admin.
@@ -56,6 +56,7 @@ export default function AdminEntry() {
           <p className="text-muted text-sm text-center mb-6">Admin Login</p>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            {/* Email */}
             <div>
               <label
                 htmlFor="adm-email"
@@ -63,17 +64,20 @@ export default function AdminEntry() {
               >
                 Email
               </label>
-              <input
-                id="adm-email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={FIELD_INPUT}
-              />
+              <div className="flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-accent">
+                <input
+                  id="adm-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none border-none placeholder:text-muted placeholder:opacity-80"
+                />
+              </div>
             </div>
 
+            {/* Password */}
             <div>
               <label
                 htmlFor="adm-password"
@@ -81,9 +85,7 @@ export default function AdminEntry() {
               >
                 Password
               </label>
-              {/* Wrapper gives the rounded border + focus ring without
-                  breaking the pill shape of the input */}
-              <div className="relative flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
+              <div className="flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-accent">
                 <input
                   id="adm-password"
                   type={showPwd ? "text" : "password"}
@@ -91,7 +93,7 @@ export default function AdminEntry() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none placeholder:text-muted placeholder:opacity-80 rounded-full"
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none border-none placeholder:text-muted placeholder:opacity-80"
                 />
                 <button
                   type="button"
