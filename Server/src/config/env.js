@@ -4,7 +4,7 @@
  * required vars are caught at startup rather than at runtime.
  */
 
-const required = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD", "JWT_SECRET"];
+const required = ["MONGODB_URI", "JWT_SECRET"];
 
 required.forEach((key) => {
   if (!process.env[key]) {
@@ -19,11 +19,7 @@ module.exports = {
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
 
   // Database — consumed by src/config/db.js
-  DB_HOST:     process.env.DB_HOST     || "localhost",
-  DB_PORT:     Number(process.env.DB_PORT) || 5432,
-  DB_NAME:     process.env.DB_NAME     || "portfolio",
-  DB_USER:     process.env.DB_USER     || "postgres",
-  DB_PASSWORD: process.env.DB_PASSWORD || "",
+  MONGODB_URI: process.env.MONGODB_URI || "mongodb://localhost:27017/portfolio",
 
   // CORS
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || "http://localhost:5173",

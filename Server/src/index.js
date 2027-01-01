@@ -2,18 +2,15 @@
 require("dotenv").config();
 
 const { PORT, NODE_ENV } = require("./config/env");
-const pool               = require("./config/db");
+const { connectDB }      = require("./config/db");
 const app                = require("./app");
 
 async function start() {
-  // Verify database connectivity before accepting traffic
+  // Attempt MongoDB connection; warn but continue if unavailable
   try {
-    const client = await pool.connect();
-    client.release();
-    console.log("[db] PostgreSQL connection pool ready");
+    await connectDB();
   } catch (err) {
-    console.error("[db] Could not connect to PostgreSQL:", err.message);
-    console.warn("[db] Starting server without a verified DB connection.");
+    console.warn('[db] MongoDB not connected — starting server anyway:', err.message);
   }
 
   app.listen(PORT, () => {
