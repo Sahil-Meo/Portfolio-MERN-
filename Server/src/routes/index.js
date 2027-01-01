@@ -18,8 +18,8 @@ router.get("/health", (req, res) => {
 // ── Auth ──────────────────────────────────────────────────────────────────────
 router.use("/v1/auth", authRoutes);
 
-// TODO: mount project routes here once the controller is ready
-// const projectRoutes = require("./project.routes");
-// router.use("/v1/projects", projectRoutes);
+// ── Projects ──────────────────────────────────────────────────────────────────
+const projectRoutes = require("../modules/projects/project.routes");
+router.use("/v1/projects", projectRoutes);
 
 module.exports = router;

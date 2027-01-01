@@ -53,8 +53,14 @@ const createProjectRules = [
     }),
 
   body("sort_order")
-    .optional()
-    .isInt({ min: 0 }).withMessage("sort_order must be an integer >= 0"),
+    .optional({ checkFalsy: true })
+    .custom((value) => {
+      const n = typeof value === "string" ? Number(value.trim()) : Number(value);
+      if (!Number.isInteger(n) || n < 0) {
+        throw new Error("sort_order must be an integer >= 0");
+      }
+      return true;
+    }),
 ];
 
 /**
@@ -110,8 +116,14 @@ const updateProjectRules = [
     }),
 
   body("sort_order")
-    .optional()
-    .isInt({ min: 0 }).withMessage("sort_order must be an integer >= 0"),
+    .optional({ checkFalsy: true })
+    .custom((value) => {
+      const n = typeof value === "string" ? Number(value.trim()) : Number(value);
+      if (!Number.isInteger(n) || n < 0) {
+        throw new Error("sort_order must be an integer >= 0");
+      }
+      return true;
+    }),
 ];
 
 module.exports = { createProjectRules, updateProjectRules };
