@@ -1,7 +1,8 @@
-const express = require("express");
-const helmet  = require("helmet");
-const cors    = require("cors");
-const morgan  = require("morgan");
+const express      = require("express");
+const helmet       = require("helmet");
+const cors         = require("cors");
+const morgan       = require("morgan");
+const cookieParser = require("cookie-parser");
 
 const { CLIENT_ORIGIN, NODE_ENV } = require("./config/env");
 const { defaultLimiter }          = require("./middleware/rateLimiter");
@@ -29,6 +30,9 @@ app.use(morgan(NODE_ENV === "production" ? "combined" : "dev"));
 // ── Body parsing ──────────────────────────────────────────────────────────────
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true, limit: "10kb" }));
+
+// ── Cookie parsing ────────────────────────────────────────────────────────────
+app.use(cookieParser());
 
 // ── Rate limiting ─────────────────────────────────────────────────────────────
 app.use(defaultLimiter);

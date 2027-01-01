@@ -15,6 +15,8 @@ const errorHandler = (err, req, res, next) => {
   res.status(statusCode).json({
     success: false,
     message,
+    // express-validator error details, when present
+    ...(Array.isArray(err.errors) && { errors: err.errors }),
     // Only expose stack trace in development
     ...(process.env.NODE_ENV !== "production" && { stack: err.stack }),
   });

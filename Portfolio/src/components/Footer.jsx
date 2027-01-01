@@ -1,6 +1,14 @@
 import React from "react";
+import { LayoutGrid, Briefcase, Star, User, Mail } from "lucide-react";
 import { SITE } from "../data/content";
 import { SHELL } from "./ui/classnames";
+
+const QUICK_LINKS = [
+  { label: "Services", icon: LayoutGrid },
+  { label: "Work",     icon: Briefcase  },
+  { label: "Reviews",  icon: Star       },
+  { label: "About",    icon: User       },
+];
 
 export function Footer() {
   return (
@@ -28,12 +36,13 @@ export function Footer() {
               Quick links
             </h3>
             <ul className="grid gap-[0.55rem]">
-              {["Services", "Work", "Reviews", "About"].map((label) => (
+              {QUICK_LINKS.map(({ label, icon: Icon }) => (
                 <li key={label}>
                   <a
-                    className="text-footer-muted text-[0.9375rem] transition-colors duration-200 hover:text-accent no-underline"
+                    className="inline-flex items-center gap-[0.5rem] text-footer-muted text-[0.9375rem] transition-colors duration-200 hover:text-accent no-underline"
                     href={`#${label.toLowerCase()}`}
                   >
+                    <Icon size={15} className="flex-none" aria-hidden="true" />
                     {label}
                   </a>
                 </li>
@@ -46,15 +55,16 @@ export function Footer() {
               Elsewhere
             </h3>
             <ul className="grid gap-[0.55rem]">
-              {SITE.socials.map((social) => (
-                <li key={social.label}>
+              {SITE.socials.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
                   <a
-                    className="text-footer-muted text-[0.9375rem] transition-colors duration-200 hover:text-accent no-underline"
-                    href={social.href}
+                    className="inline-flex items-center gap-[0.5rem] text-footer-muted text-[0.9375rem] transition-colors duration-200 hover:text-accent no-underline"
+                    href={href}
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    {social.label}
+                    {Icon && <Icon size={15} className="flex-none" aria-hidden="true" />}
+                    {label}
                   </a>
                 </li>
               ))}

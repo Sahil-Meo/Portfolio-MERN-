@@ -1,13 +1,10 @@
-const express = require("express");
-const router  = express.Router();
+const express    = require("express");
+const router     = express.Router();
+const authRoutes = require("../modules/auth/auth.routes");
 
 /**
  * API root — health-check endpoint.
  * Extend this file by mounting feature routers below as you build them.
- *
- * Example (add later):
- *   const contactRoutes = require("./contact.routes");
- *   router.use("/contact", contactRoutes);
  */
 
 router.get("/health", (req, res) => {
@@ -17,5 +14,12 @@ router.get("/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+router.use("/v1/auth", authRoutes);
+
+// ── Projects ──────────────────────────────────────────────────────────────────
+const projectRoutes = require("../modules/projects/project.routes");
+router.use("/v1/projects", projectRoutes);
 
 module.exports = router;

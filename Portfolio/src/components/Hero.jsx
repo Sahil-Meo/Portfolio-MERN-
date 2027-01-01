@@ -6,7 +6,7 @@ import { SHELL, BTN_PRIMARY, BTN_GHOST, BADGE } from "./ui/classnames";
 export function Hero() {
   return (
     <section
-      className="relative pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(3.5rem,7vw,6rem)] scroll-mt-[88px]"
+      className="relative bg-bg pt-[clamp(2.5rem,6vw,5rem)] pb-[clamp(3.5rem,7vw,6rem)] scroll-mt-[88px]"
       id="top"
       aria-labelledby="pf-hero-title"
     >
