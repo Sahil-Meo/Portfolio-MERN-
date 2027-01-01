@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { CARD, BTN_BLOCK, FIELD_INPUT } from "../components/ui/classnames";
 
@@ -16,6 +17,7 @@ export default function AdminEntry() {
 
   const [email,    setEmail]    = useState("");
   const [password, setPassword] = useState("");
+  const [showPwd,  setShowPwd]  = useState(false);
   const [error,    setError]    = useState("");
   const [busy,     setBusy]     = useState(false);
 
@@ -79,15 +81,30 @@ export default function AdminEntry() {
               >
                 Password
               </label>
-              <input
-                id="adm-password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={FIELD_INPUT}
-              />
+              {/* Wrapper gives the rounded border + focus ring without
+                  breaking the pill shape of the input */}
+              <div className="relative flex items-center rounded-full border border-transparent bg-bg-alt transition-all duration-200 hover:border-brd-strong focus-within:border-brd-strong">
+                <input
+                  id="adm-password"
+                  type={showPwd ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] outline-none placeholder:text-muted placeholder:opacity-80 rounded-full"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPwd((v) => !v)}
+                  aria-label={showPwd ? "Hide password" : "Show password"}
+                  className="flex-none pr-[1rem] text-muted hover:text-ink transition-colors duration-200"
+                  tabIndex={-1}
+                >
+                  {showPwd
+                    ? <EyeOff size={17} aria-hidden="true" />
+                    : <Eye    size={17} aria-hidden="true" />}
+                </button>
+              </div>
             </div>
 
             {error && (
