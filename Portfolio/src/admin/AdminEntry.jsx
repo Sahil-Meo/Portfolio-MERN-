@@ -75,7 +75,7 @@ export default function AdminEntry() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none border-none placeholder:text-muted placeholder:opacity-80 rounded-full"
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none ring-0 border-none placeholder:text-muted placeholder:opacity-80 rounded-full focus:outline-none focus:ring-0"
                 />
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function AdminEntry() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none border-none placeholder:text-muted placeholder:opacity-80"
+                  className="w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink outline-none ring-0 border-none placeholder:text-muted placeholder:opacity-80 focus:outline-none focus:ring-0"
                 />
                 <button
                   type="button"
