@@ -43,9 +43,11 @@ router.post(
 );
 
 // POST /api/v1/auth/logout
+// No protect middleware: the refresh cookie alone identifies and revokes the session.
+// Requiring a valid access token here would block logout for admins whose access
+// token has already expired (every session older than 15 minutes).
 router.post(
   "/logout",
-  protect,
   authController.logout
 );
 
