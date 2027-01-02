@@ -1,15 +1,26 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import AdminLayout from "./AdminLayout";
-import { CARD, BTN_PRIMARY, FIELD_INPUT, PILL } from "../components/ui/classnames";
+import { CARD, BTN_PRIMARY, PILL } from "../components/ui/classnames";
 import axios from "axios";
 
-// Informational/form cards — no hover animation, lift, or border change
+// Static card — no hover lift, shadow change, or border colour change
 const CARD_STATIC = CARD
   .replace("hover:border-brd-strong", "hover:border-brd")
   .replace("hover:-translate-y-[3px]", "hover:translate-y-0")
   .replace("hover:shadow-card-lg", "hover:shadow-none");
+
+/* Pill-shaped field wrapper — matches Projects page inputs exactly */
+const PILL_FIELD =
+  "flex items-center rounded-full bg-bg-alt transition-colors duration-200 " +
+  "outline outline-1 outline-brd hover:outline-brd-strong " +
+  "focus-within:outline-2 focus-within:outline-accent";
+const PILL_INPUT =
+  "w-full bg-transparent px-[1.1rem] py-[0.8rem] text-[0.9375rem] text-ink " +
+  "outline-none ring-0 border-none placeholder:text-muted placeholder:opacity-80 " +
+  "rounded-full focus:outline-none focus:ring-0";
 
 export default function SettingsPage() {
   const { admin, logout } = useAuth();
@@ -18,8 +29,11 @@ export default function SettingsPage() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword,     setNewPassword]     = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [pwStatus,        setPwStatus]        = useState(null); // { type: "success"|"error", msg }
+  const [pwStatus,        setPwStatus]        = useState(null);
   const [pwBusy,          setPwBusy]          = useState(false);
+  const [showCurrent,     setShowCurrent]     = useState(false);
+  const [showNew,         setShowNew]         = useState(false);
+  const [showConfirm,     setShowConfirm]     = useState(false);
 
   const handleLogout = async () => {
     await logout();
@@ -86,40 +100,76 @@ export default function SettingsPage() {
             <label className="text-sm font-medium text-muted mb-1 block">
               Current Password
             </label>
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              className={FIELD_INPUT}
-            />
+            <div className={PILL_FIELD}>
+              <input
+                type={showCurrent ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className={PILL_INPUT}
+                placeholder="Enter current password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowCurrent((v) => !v)}
+                aria-label={showCurrent ? "Hide password" : "Show password"}
+                className="flex-none pr-[1rem] text-muted hover:text-ink transition-colors duration-200"
+                tabIndex={-1}
+              >
+                {showCurrent ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
           <div>
             <label className="text-sm font-medium text-muted mb-1 block">
               New Password
             </label>
-            <input
-              type="password"
-              autoComplete="new-password"
-              required
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              className={FIELD_INPUT}
-            />
+            <div className={PILL_FIELD}>
+              <input
+                type={showNew ? "text" : "password"}
+                autoComplete="new-password"
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className={PILL_INPUT}
+                placeholder="Enter new password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowNew((v) => !v)}
+                aria-label={showNew ? "Hide password" : "Show password"}
+                className="flex-none pr-[1rem] text-muted hover:text-ink transition-colors duration-200"
+                tabIndex={-1}
+              >
+                {showNew ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
           <div>
             <label className="text-sm font-medium text-muted mb-1 block">
               Confirm New Password
             </label>
-            <input
-              type="password"
-              autoComplete="new-password"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className={FIELD_INPUT}
-            />
+            <div className={PILL_FIELD}>
+              <input
+                type={showConfirm ? "text" : "password"}
+                autoComplete="new-password"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className={PILL_INPUT}
+                placeholder="Confirm new password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((v) => !v)}
+                aria-label={showConfirm ? "Hide password" : "Show password"}
+                className="flex-none pr-[1rem] text-muted hover:text-ink transition-colors duration-200"
+                tabIndex={-1}
+              >
+                {showConfirm ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
 
           {pwStatus && (
