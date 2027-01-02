@@ -4,7 +4,8 @@
  * required vars are caught at startup rather than at runtime.
  */
 
-const required = ["MONGODB_URI", "JWT_SECRET", "ADMIN_ACCESS_SECRET"];
+// True production requirements — warn loudly if any is unset.
+const required = ["MONGODB_URI", "ADMIN_ACCESS_SECRET", "JWT_SECRET", "CLIENT_ORIGIN"];
 
 required.forEach((key) => {
   if (!process.env[key]) {
@@ -14,6 +15,7 @@ required.forEach((key) => {
 
 module.exports = {
   NODE_ENV:   process.env.NODE_ENV   || "development",
+  // Render injects PORT automatically — fall back to 5000 locally.
   PORT:       Number(process.env.PORT) || 5000,
   JWT_SECRET: process.env.JWT_SECRET || "change_me_in_production",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
@@ -32,4 +34,7 @@ module.exports = {
   INIT_ADMIN_NAME:     process.env.INIT_ADMIN_NAME     || "",
   INIT_ADMIN_EMAIL:    process.env.INIT_ADMIN_EMAIL    || "",
   INIT_ADMIN_PASSWORD: process.env.INIT_ADMIN_PASSWORD || "",
+
+  // Render sets RENDER=true in its runtime environment
+  IS_RENDER: process.env.RENDER === "true",
 };
