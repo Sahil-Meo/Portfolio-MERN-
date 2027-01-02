@@ -5,6 +5,12 @@ import AdminLayout from "./AdminLayout";
 import { CARD, BTN_PRIMARY, FIELD_INPUT, PILL } from "../components/ui/classnames";
 import axios from "axios";
 
+// Informational/form cards — no hover animation, lift, or border change
+const CARD_STATIC = CARD
+  .replace("hover:border-brd-strong", "hover:border-brd")
+  .replace("hover:-translate-y-[3px]", "hover:translate-y-0")
+  .replace("hover:shadow-card-lg", "hover:shadow-none");
+
 export default function SettingsPage() {
   const { admin, logout } = useAuth();
   const navigate = useNavigate();
@@ -58,7 +64,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Profile card */}
-      <div className={CARD + " bg-card mb-6"}>
+      <div className={CARD_STATIC + " bg-card mb-6"}>
         <h2 className="font-display text-lg text-ink mb-4">Profile</h2>
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-inner bg-accent text-bg font-display text-base grid place-items-center flex-none">
@@ -73,7 +79,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Change Password card */}
-      <div className={CARD + " bg-card mb-6"}>
+      <div className={CARD_STATIC + " bg-card mb-6"}>
         <h2 className="font-display text-lg text-ink mb-4">Change Password</h2>
         <form onSubmit={handleChangePassword} noValidate className="space-y-4 max-w-sm">
           <div>
@@ -140,7 +146,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Danger zone card */}
-      <div className={CARD + " bg-card"}>
+      <div className={CARD_STATIC + " bg-card"}>
         <h2 className="font-display text-lg text-red-500 mb-4">Danger Zone</h2>
         <button
           onClick={handleLogout}
