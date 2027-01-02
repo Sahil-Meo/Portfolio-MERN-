@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React from "react";
 import "./styles/tailwind-theme.css";
 
 import { Header } from "./components/Header";
@@ -12,24 +12,10 @@ import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { SR_ONLY } from "./components/ui/classnames";
-
-/* ------------------------------------------------------------------ *
- *  APP
- * ------------------------------------------------------------------ */
+import { useTheme } from "./context/ThemeContext";
 
 export default function Portfolio() {
-  const [theme, setTheme] = useState("light");
-
-  // Follow the OS preference on first paint.
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setTheme(mq.matches ? "dark" : "light");
-  }, []);
-
-  const toggle = useCallback(() => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
+  const { theme, toggle } = useTheme();
 
   return (
     <div
