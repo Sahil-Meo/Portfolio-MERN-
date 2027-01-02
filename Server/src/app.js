@@ -4,7 +4,7 @@ const cors         = require("cors");
 const morgan       = require("morgan");
 const cookieParser = require("cookie-parser");
 
-const { CLIENT_ORIGIN, NODE_ENV, IS_RENDER } = require("./config/env");
+const { CLIENT_ORIGIN, NODE_ENV, IS_RENDER, IS_VERCEL } = require("./config/env");
 const { defaultLimiter }          = require("./middleware/rateLimiter");
 const routes                      = require("./routes/index");
 const notFound                    = require("./middleware/notFound");
@@ -12,8 +12,7 @@ const errorHandler                = require("./middleware/errorHandler");
 
 const app = express();
 
-// Render sits behind a reverse proxy — required for real client IPs
-// (rate limiting) and for Secure cookies to be honoured.
+// Vercel and Render both sit behind reverse proxies
 app.set("trust proxy", 1);
 
 // ── Security ──────────────────────────────────────────────────────────────────
@@ -22,11 +21,22 @@ app.use(helmet());
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow no-origin requests (server-to-server, curl)
+      // Allow no-origin requests (server-to-server, curl, Vercel health checks)
       if (!origin) return callback(null, true);
-      const allowed = [CLIENT_ORIGIN, ...(IS_RENDER ? [] : ["http://localhost:5173", "http://localhost:5174"])].filter(Boolean);
+
+      const isProduction = IS_RENDER || IS_VERCEL || NODE_ENV === "production";
+
+      const allowed = [
+        CLIENT_ORIGIN,
+        // Always allow the known frontend domain
+        "https://sahilmeo.vercel.app",
+        // Allow localhost only outside production
+        ...(!isProduction ? ["http://localhost:5173", "http://localhost:5174"] : []),
+      ].filter(Boolean);
+
       if (allowed.includes(origin)) return callback(null, true);
-      return callback(new Error(`CORS: origin ${origin} not allowed`));
+      // Reject with 403 rather than a 500 (CORS error → no response body)
+      return callback(null, false);
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

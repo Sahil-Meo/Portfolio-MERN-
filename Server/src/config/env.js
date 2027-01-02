@@ -37,4 +37,7 @@ module.exports = {
 
   // Render sets RENDER=true in its runtime environment
   IS_RENDER: process.env.RENDER === "true",
+
+  // Vercel sets VERCEL=1 automatically in its runtime environment
+  IS_VERCEL: process.env.VERCEL === "1",
 };
