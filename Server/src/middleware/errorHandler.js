@@ -12,13 +12,17 @@ const errorHandler = (err, req, res, next) => {
     console.error("[error]", err);
   }
 
+  // Never leak internals (stack traces, validation details) in production.
+  if (process.env.NODE_ENV === "production") {
+    return res.status(statusCode).json({ success: false, message });
+  }
+
   res.status(statusCode).json({
     success: false,
     message,
     // express-validator error details, when present
     ...(Array.isArray(err.errors) && { errors: err.errors }),
-    // Only expose stack trace in development
-    ...(process.env.NODE_ENV !== "production" && { stack: err.stack }),
+    stack: err.stack,
   });
 };
 

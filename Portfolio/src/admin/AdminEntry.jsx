@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../context/ThemeContext";
+import "../styles/tailwind-theme.css";
 import { CARD, BTN_BLOCK } from "../components/ui/classnames";
 
 /**
@@ -13,6 +15,7 @@ import { CARD, BTN_BLOCK } from "../components/ui/classnames";
  */
 export default function AdminEntry() {
   const { admin, loading, login } = useAuth();
+  const { theme } = useTheme();
   const navigate = useNavigate();
 
   const [email,    setEmail]    = useState("");
@@ -42,7 +45,7 @@ export default function AdminEntry() {
   };
 
   return (
-    <div className="pf" data-theme="light">
+    <div className="pf font-body antialiased transition-colors duration-500" data-theme={theme}>
       <div className="min-h-screen flex items-center justify-center bg-bg">
         <div className={CARD + " w-full max-w-sm shadow-card-lg bg-card"}>
           {/* Brand */}

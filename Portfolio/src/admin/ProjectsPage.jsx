@@ -41,6 +41,12 @@ const PILL_INPUT =
   "outline-none ring-0 border-none placeholder:text-muted placeholder:opacity-80 " +
   "rounded-full focus:outline-none focus:ring-0";
 
+// Static card — no hover lift, shadow change, or border color change
+const CARD_STATIC = CARD
+  .replace("hover:border-brd-strong", "hover:border-brd")
+  .replace("hover:-translate-y-[3px]", "hover:translate-y-0")
+  .replace("hover:shadow-card-lg", "hover:shadow-none");
+
 /* Compact ghost button used for card/detail row actions. */
 const BTN_COMPACT =
   "inline-flex items-center justify-center gap-2 font-display text-sm px-4 py-2 " +
@@ -333,7 +339,7 @@ export default function ProjectsPage() {
 
       {/* Empty state */}
       {!loading && projects.length === 0 && (
-        <div className={CARD + " bg-card"}>
+        <div className={CARD_STATIC + " bg-card"}>
           <div className="flex flex-col items-center justify-center py-16 gap-3">
             <FolderOpen size={48} className="text-accent opacity-40" />
             <h2 className={H3 + " text-ink"}>No projects yet</h2>
@@ -353,7 +359,7 @@ export default function ProjectsPage() {
       {!loading && projects.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {projects.map((project) => (
-            <article key={project._id} className={cx(CARD, "bg-card flex flex-col gap-3")}>
+            <article key={project._id} className={cx(CARD_STATIC, "bg-card flex flex-col gap-3")}>
               {project.image_url ? (
                 <img
                   src={project.image_url}
@@ -450,7 +456,7 @@ export default function ProjectsPage() {
         </h1>
       </div>
 
-      <div className={CARD + " bg-card"}>
+      <div className={CARD_STATIC + " bg-card"}>
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
@@ -620,7 +626,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Right column — details card */}
-          <div className={cx(CARD, "bg-card flex flex-col gap-4")}>
+          <div className={cx(CARD_STATIC, "bg-card flex flex-col gap-4")}>
             {project.category && (
               <span className={cx(EYEBROW, "self-start uppercase")}>
                 {project.category}
@@ -680,7 +686,7 @@ export default function ProjectsPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className={cx(CARD, "bg-card w-full max-w-sm flex flex-col items-center text-center gap-3")}>
+          <div className={cx(CARD_STATIC, "bg-card w-full max-w-sm flex flex-col items-center text-center gap-3")}>
             <AlertTriangle size={40} className="text-accent" />
             <h2 className={H3 + " text-ink"}>Delete Project?</h2>
             <p className="text-muted text-sm">
@@ -710,7 +716,7 @@ export default function ProjectsPage() {
       {toast && (
         <div
           className={
-            CARD +
+            CARD_STATIC +
             " fixed bottom-6 right-6 z-50 bg-card shadow-card-lg flex items-center gap-3"
           }
           role="status"

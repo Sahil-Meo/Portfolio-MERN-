@@ -23,8 +23,8 @@ const createProjectRules = [
     .isLength({ min: 1, max: 100 }).withMessage("category must be 1–100 characters"),
 
   body("image_url")
+    .optional({ checkFalsy: true })
     .trim()
-    .notEmpty().withMessage("image_url is required")
     .isURL().withMessage("image_url must be a valid URL"),
 
   body("live_url")

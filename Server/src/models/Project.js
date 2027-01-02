@@ -5,7 +5,7 @@ const projectSchema = new mongoose.Schema(
     title:             { type: String, required: true, trim: true, maxlength: 150 },
     short_description: { type: String, required: true, trim: true, maxlength: 500 },
     category:          { type: String, required: true, trim: true, maxlength: 100 },
-    image_url:         { type: String, required: true, trim: true },
+    image_url:         { type: String, default: '', trim: true },
     live_url:          { type: String, required: true, trim: true },
     github_url:        { type: String, default: '', trim: true },
     technologies: {

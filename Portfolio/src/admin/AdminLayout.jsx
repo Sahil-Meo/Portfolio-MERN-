@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../context/ThemeContext";
+import "../styles/tailwind-theme.css";
 import {
   LayoutDashboard,
   FolderOpen,
@@ -30,6 +32,7 @@ function Brand() {
 
 export default function AdminLayout({ children }) {
   const { logout } = useAuth();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -43,7 +46,7 @@ export default function AdminLayout({ children }) {
     "text-muted hover:text-ink px-4 py-2 rounded-full transition-colors";
 
   return (
-    <div className="pf" data-theme="light">
+    <div className="pf font-body antialiased transition-colors duration-500" data-theme={theme}>
       {/* ── Desktop sidebar ── */}
       <aside className="hidden lg:flex flex-col fixed inset-y-0 left-0 w-[240px] bg-bg-alt border-r border-brd z-40">
         {/* Brand */}

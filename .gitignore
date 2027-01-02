@@ -9,6 +9,11 @@ node_modules/
 .env.*.local
 # Keep the example templates committed
 !.env.example
+# Explicit nested coverage (Server + Portfolio)
+Server/.env
+Server/.env.local
+Portfolio/.env
+Portfolio/.env.local
 
 # ── Build output ──────────────────────────────────────────────────────────────
 dist/
