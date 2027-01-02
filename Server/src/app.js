@@ -57,6 +57,16 @@ app.use(cookieParser());
 // ── Rate limiting ─────────────────────────────────────────────────────────────
 app.use(defaultLimiter);
 
+// ── Root endpoint (Vercel health / browser confirmation) ─────────────────────
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Portfolio API is running",
+    version: "1.0.0",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // ── Routes ────────────────────────────────────────────────────────────────────
 app.use("/api", routes);
 
